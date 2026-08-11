@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Life Reset — 90D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-title" content="Life Reset">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#0d0f12;--card:#171a1f;--card2:#20242a;--text:#f5f7fa;--muted:#969da8;--green:#7dff6a;--blue:#68b8ff;--gold:#ffd166;--red:#ff6b6b;--line:#2b3038}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body{min-height:100vh;padding-bottom:92px}.app{max-width:620px;margin:auto;padding:18px 16px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-size:24px;font-weight:850;letter-spacing:-.8px}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:42px;height:42px;border-radius:14px;font-size:18px}
+.hero{background:linear-gradient(145deg,#191d23,#111317);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
+.heroRow{display:flex;justify-content:space-between;gap:14px}.eyebrow{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}.day{font-size:38px;font-weight:900;line-height:1;margin:7px 0}.phase{color:var(--green);font-weight:800}.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),#2b3038 0);position:relative}.ring:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#15181d}.ring span{position:relative;z-index:1;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px}.stat .n{font-size:25px;font-weight:900}.stat .l{font-size:11px;color:var(--muted);margin-top:3px}
+.section{font-size:14px;font-weight:850;margin:20px 2px 9px}.quest{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:8px;cursor:pointer;user-select:none;transition:.15s}.quest:active{transform:scale(.985)}.quest.done{opacity:.58}.check{width:30px;height:30px;border-radius:10px;border:1px solid #454b55;display:grid;place-items:center;font-weight:900;flex:none}.done .check{background:var(--green);color:#081008;border-color:var(--green)}.qtext{font-weight:750;font-size:14px}.qxp{margin-left:auto;color:var(--gold);font-size:12px;font-weight:800}
+.bar{height:8px;background:#2a2e35;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green);width:0;border-radius:99px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(18,20,24,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));z-index:10}.navin{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav button{background:none;border:0;color:var(--muted);font-size:10px;font-weight:750;padding:7px 2px}.nav button.active{color:var(--green)}.nav .ico{display:block;font-size:20px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}
+button{font-family:inherit}.primary{width:100%;border:0;border-radius:15px;padding:13px;background:var(--green);color:#091008;font-weight:900;font-size:14px}.secondary{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:11px 13px;font-weight:800}
+.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);padding:14px;border-radius:16px;margin-bottom:8px}.muted{color:var(--muted);font-size:12px}.big{font-size:26px;font-weight:900}.tag{font-size:10px;font-weight:900;color:var(--blue);background:#172434;padding:6px 8px;border-radius:8px}
+input[type=number],textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px;font:inherit}textarea{min-height:90px;resize:vertical}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;z-index:20}.modal.open{display:flex}.sheet{background:#171a1f;border-radius:25px 25px 0 0;width:100%;max-width:620px;margin:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:105px;transform:translateX(-50%) translateY(20px);background:#f5f7fa;color:#0b0d10;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:850;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:700px){.nav{position:fixed}.app{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div><div class="brand">LIFE RESET</div><div class="sub">90 DAYS · BUILD YOUR LIFE BACK</div></div><button class="iconbtn" id="settingsBtn">⚙️</button></div>
+
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="heroRow">
+        <div><div class="eyebrow">CURRENT JOURNEY</div><div class="day" id="dayText">DAY 1</div><div class="phase" id="phaseText">RESET</div></div>
+        <div class="ring" id="ring"><span id="progressText">0%</span></div>
+      </div>
+      <div style="margin-top:18px"><div class="bar"><i id="progressBar"></i></div></div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="n" id="xpText">0</div><div class="l">TOTAL XP</div></div>
+      <div class="stat"><div class="n" id="levelText">1</div><div class="l" id="levelName">RESET STARTER</div></div>
+      <div class="stat"><div class="n" id="streakText">0</div><div class="l">MOMENTUM DAYS</div></div>
+      <div class="stat"><div class="n" id="moodText">—</div><div class="l">TODAY'S MOOD</div></div>
+    </div>
+    <div class="section">TODAY'S QUESTS</div><div id="quests"></div>
+    <div class="section">TODAY</div>
+    <button class="primary" onclick="openCheckin()">🧠 Daily check-in</button>
+  </section>
+
+  <section id="stats" class="page">
+    <div class="section">YOUR PROGRESS</div>
+    <div class="listrow"><div><div class="big" id="completedTotal">0</div><div class="muted">completed quests</div></div><span class="tag">90 DAYS</span></div>
+    <div class="listrow"><div><div class="big" id="studyTotal">0</div><div class="muted">study sessions</div></div><span class="tag">DEGREE</span></div>
+    <div class="listrow"><div><div class="big" id="workoutTotal">0</div><div class="muted">workouts / movement</div></div><span class="tag">FITNESS</span></div>
+    <div class="listrow"><div><div class="big" id="soberTotal">0</div><div class="muted">alcohol-free days</div></div><span class="tag">CHOICE</span></div>
+    <div class="section">90-DAY PHASES</div>
+    <div class="listrow"><div><b>RESET</b><div class="muted">Days 1–30 · restore rhythm</div></div><span id="resetPct" class="tag">0%</span></div>
+    <div class="listrow"><div><b>BUILD</b><div class="muted">Days 31–60 · build consistency</div></div><span id="buildPct" class="tag">0%</span></div>
+    <div class="listrow"><div><b>LEVEL UP</b><div class="muted">Days 61–90 · raise the standard</div></div><span id="levelPct" class="tag">0%</span></div>
+  </section>
+
+  <section id="goals" class="page">
+    <div class="section">QUEST LOG</div><div id="goalList"></div>
+    <div class="section">ACHIEVEMENTS</div><div id="achievementList"></div>
+  </section>
+
+  <section id="checkins" class="page">
+    <div class="section">8-DAY REVIEW</div>
+    <div class="listrow"><div><div class="big" id="cycleText">CYCLE 1</div><div class="muted">Your 4 work / 4 off rhythm</div></div></div>
+    <div id="history"></div>
+  </section>
+</div>
+
+<div class="nav"><div class="navin">
+  <button class="active" data-page="home"><span class="ico">🏠</span>HOME</button>
+  <button data-page="stats"><span class="ico">📊</span>PROGRESS</button>
+  <button data-page="goals"><span class="ico">🎯</span>GOALS</button>
+  <button data-page="checkins"><span class="ico">🧠</span>CHECK-IN</button>
+</div></div>
+
+<div class="modal" id="modal"><div class="sheet">
+  <div class="top"><div><div class="brand" style="font-size:20px">DAILY CHECK-IN</div><div class="sub">No judgement. Just information.</div></div><button class="iconbtn" onclick="closeModal()">✕</button></div>
+  <div class="section">HOW DO YOU FEEL TODAY? (1–5)</div>
+  <input id="moodInput" type="number" min="1" max="5" placeholder="1–5">
+  <div class="section">ONE WIN</div><textarea id="winInput" placeholder="Mikä yksi asia meni tänään hyvin?"></textarea>
+  <div class="section">ONE ADJUSTMENT</div><textarea id="adjustInput" placeholder="Mitä teen huomenna hieman paremmin?"></textarea>
+  <button class="primary" style="margin-top:12px" onclick="saveCheckin()">SAVE CHECK-IN</button>
+</div></div>
+<div class="toast" id="toast">Saved</div>
+
+<script>
+const KEY="lifeReset90_v1";
+const QUESTS=[
+ {id:"wake",icon:"☀️",name:"Wake by 10:30",xp:10},
+ {id:"shower",icon:"🚿",name:"Shower + clothes",xp:10},
+ {id:"study",icon:"🎓",name:"30 min degree work",xp:20},
+ {id:"workout",icon:"💪",name:"Move / train",xp:20},
+ {id:"life",icon:"🧹",name:"One life task",xp:10},
+ {id:"social",icon:"📵",name:"No social first 30 min",xp:10},
+ {id:"sleep",icon:"😴",name:"Sleep target",xp:10},
+ {id:"alcohol",icon:"🍺",name:"Alcohol-free day",xp:10},
+ {id:"screen",icon:"📱",name:"Screen time ≤6h",xp:10}
+];
+const GOALS=[
+ ["🧠","ARJEN HALLINTA","Herää vapaapäivinä ≤10:30"],
+ ["🎓","TUTKINTO","3 × 30 min opiskelua / 8 päivän sykli"],
+ ["💪","KUNTO","2 salitreeniä / 8 päivää + jalkapallo"],
+ ["💰","RAHA","30 min rahakatsaus ja seuraa kulutusta"],
+ ["🍺","RAJAT","Harjoittele sanomaan ei"],
+ ["📱","RUUTU","Tavoittele ≤6 h"],
+ ["😴","UNI","Rakenna tasaisempi nukkumaanmeno"],
+ ["🚀","POTENTIAALI","Luo seuraavan 90 päivän tavoite"]
+];
+const LEVELS=[
+ [0,"RESET STARTER"],[100,"SHOWING UP"],[250,"BACK IN CONTROL"],[500,"CONSISTENCY"],
+ [800,"DISCIPLINE"],[1200,"MOMENTUM"],[1700,"BUILDER"],[2300,"HIGH PERFORMER"],
+ [3000,"ELITE HABITS"],[4000,"POTENTIAL UNLOCKED"]
+];
+const ACH=[
+ ["🌅","EARLY BIRD","5 vapaapäivää ennen 10:30",s=>s.stats.wake>=5],
+ ["🎓","FIRST STEP","3 opiskelusessiota",s=>s.stats.study>=3],
+ ["💪","BACK TO GYM","2 treeniä",s=>s.stats.workout>=2],
+ ["📵","PHONE DOWN","3 somevapaata aamua",s=>s.stats.social>=3],
+ ["🍺","I CHOOSE","7 alkoholitonta päivää",s=>s.stats.alcohol>=7],
+ ["🧹","LIFE ADMIN","5 arjen asiaa",s=>s.stats.life>=5],
+ ["🔥","MOMENTUM","7 päivän streak",s=>s.streak>=7],
+ ["🏆","30 DAY RESET","päivä 30",s=>s.day>=30],
+ ["🚀","60 DAY BUILDER","päivä 60",s=>s.day>=60],
+ ["👑","90 DAY COMPLETE","päivä 90",s=>s.day>=90]
+];
+function fresh(){return {start:new Date().toISOString().slice(0,10),days:{},checkins:{},streak:0};}
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||fresh();
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function dayIndex(){
+ const a=new Date(state.start+"T00:00:00"), b=new Date(); 
+ return Math.min(90,Math.max(1,Math.floor((b-a)/86400000)+1));
+}
+function dayData(d=dayIndex()){return state.days[d]||(state.days[d]={quests:{},mood:null,win:"",adjust:""});}
+function xp(){
+ let n=0; Object.values(state.days).forEach(d=>QUESTS.forEach(q=>{if(d.quests[q.id])n+=q.xp}));
+ return n;
+}
+function level(){let x=xp(),cur=LEVELS[0]; LEVELS.forEach(l=>{if(x>=l[0])cur=l}); return cur;}
+function stats(){
+ let s={wake:0,study:0,workout:0,life:0,social:0,sleep:0,alcohol:0,screen:0};
+ Object.values(state.days).forEach(d=>Object.keys(s).forEach(k=>{if(d.quests[k])s[k]++}));
+ return s;
+}
+function render(){
+ const d=dayIndex(), dd=dayData(d), totalDone=Object.values(dd.quests).filter(Boolean).length;
+ const p=Math.round(d/90*100), x=xp(), l=level(), st=stats();
+ document.getElementById("dayText").textContent="DAY "+d;
+ document.getElementById("phaseText").textContent=d<=30?"RESET":d<=60?"BUILD":"LEVEL UP";
+ document.getElementById("progressText").textContent=p+"%";
+ document.getElementById("ring").style.setProperty("--p",p);
+ document.getElementById("progressBar").style.width=p+"%";
+ document.getElementById("xpText").textContent=x;
+ document.getElementById("levelText").textContent=LEVELS.indexOf(l)+1;
+ document.getElementById("levelName").textContent=l[1];
+ document.getElementById("streakText").textContent=state.streak||0;
+ document.getElementById("moodText").textContent=dd.mood||"—";
+ document.getElementById("quests").innerHTML=QUESTS.map(q=>{
+   const done=!!dd.quests[q.id];
+   return `<div class="quest ${done?"done":""}" onclick="toggleQuest('${q.id}')"><div class="check">${done?"✓":""}</div><div class="qtext">${q.icon} ${q.name}</div><div class="qxp">+${q.xp} XP</div></div>`;
+ }).join("");
+ document.getElementById("completedTotal").textContent=Object.values(state.days).reduce((a,d)=>a+Object.values(d.quests||{}).filter(Boolean).length,0);
+ document.getElementById("studyTotal").textContent=st.study;
+ document.getElementById("workoutTotal").textContent=st.workout;
+ document.getElementById("soberTotal").textContent=st.alcohol;
+ document.getElementById("resetPct").textContent=Math.min(100,Math.round(d/30*100))+"%";
+ document.getElementById("buildPct").textContent=d<31?"0%":Math.min(100,Math.round((d-30)/30*100))+"%";
+ document.getElementById("levelPct").textContent=d<61?"0%":Math.min(100,Math.round((d-60)/30*100))+"%";
+ document.getElementById("cycleText").textContent="CYCLE "+Math.ceil(d/8);
+ document.getElementById("goalList").innerHTML=GOALS.map((g,i)=>`<div class="listrow"><div><b>${g[0]} ${g[1]}</b><div class="muted">${g[2]}</div></div><span class="tag">QUEST</span></div>`).join("");
+ document.getElementById("achievementList").innerHTML=ACH.map(a=>{const ok=a[3]({stats:st,streak:state.streak,day:d});return `<div class="listrow"><div><b>${a[0]} ${a[1]}</b><div class="muted">${a[2]}</div></div><span class="tag">${ok?"UNLOCKED":"LOCKED"}</span></div>`}).join("");
+ const keys=Object.keys(state.checkins).sort((a,b)=>b-a);
+ document.getElementById("history").innerHTML=keys.length?keys.slice(0,8).map(k=>{const c=state.checkins[k];return `<div class="listrow"><div><b>Day ${k} · mood ${c.mood||"—"}/5</b><div class="muted">${c.win||"No win recorded"}</div></div></div>`}).join(""):`<div class="muted">No check-ins yet.</div>`;
+}
+function toggleQuest(id){
+ const d=dayData(); d.quests[id]=!d.quests[id]; save(); updateStreak(); render(); toast(d.quests[id]?"Quest complete!":"Quest undone");
+}
+function updateStreak(){
+ let n=0; for(let d=dayIndex();d>=1;d--){let dd=state.days[d]; if(dd && Object.values(dd.quests||{}).some(Boolean))n++; else break;} state.streak=n; save();
+}
+function openCheckin(){const d=dayData();document.getElementById("moodInput").value=d.mood||"";document.getElementById("winInput").value=d.win||"";document.getElementById("adjustInput").value=d.adjust||"";document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function saveCheckin(){const d=dayData();let m=Number(document.getElementById("moodInput").value);d.mood=(m>=1&&m<=5)?m:null;d.win=document.getElementById("winInput").value.trim();d.adjust=document.getElementById("adjustInput").value.trim();state.checkins[dayIndex()]={mood:d.mood,win:d.win,adjust:d.adjust};save();closeModal();render();toast("Check-in saved")}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500)}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(b.dataset.page).classList.add("active");});
+document.getElementById("settingsBtn").onclick=()=>{
+ if(confirm("Aloitetaanko 90 päivän projekti uudelleen tästä päivästä? Tämä poistaa nykyisen etenemisen.")){state=fresh();save();render();toast("90-day reset started")}
+};
+render();
+if ("serviceWorker" in navigator) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
+</script>
+</body>
+</html>
